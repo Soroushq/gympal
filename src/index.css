@@ -1,0 +1,175 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", "Vazirmatn", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Vazirmatn", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Clean numeric inputs without clunky native spinners on mobile */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Compositor-only Card Shuffle & Rep Ding Animations */
+@keyframes card-shuffle-in-next {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.94);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, -3px, 0) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes card-shuffle-in-prev {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -24px, 0) scale(0.94);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, 2px, 0) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes card-shuffle-out-back {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-44px, -18px, 0) scale(0.89) rotate(-3deg);
+  }
+}
+
+@keyframes card-shuffle-out-prev {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(44px, 18px, 0) scale(0.89) rotate(3deg);
+  }
+}
+
+@keyframes rep-ding-pop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.24);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes ding-ripple {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.82);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@keyframes ding-float-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.85);
+  }
+  25% {
+    opacity: 1;
+    transform: translate3d(0, -6px, 0) scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -24px, 0) scale(0.95);
+  }
+}
+
+.animate-shuffle-in-next {
+  animation: card-shuffle-in-next 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-shuffle-in-prev {
+  animation: card-shuffle-in-prev 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-shuffle-out-next {
+  animation: card-shuffle-out-back 210ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+.animate-shuffle-out-prev {
+  animation: card-shuffle-out-prev 210ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+.animate-rep-ding {
+  animation: rep-ding-pop 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-ding-ripple {
+  animation: ding-ripple 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.animate-ding-float {
+  animation: ding-float-up 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Smooth reduced-motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.45);
+}

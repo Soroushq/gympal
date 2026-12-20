@@ -1,0 +1,358 @@
+{
+  "entities": {
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "Private user preferences for weight units, language, rest timer, and starter routine import state.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "unit": {
+          "type": "string",
+          "enum": ["kg", "lb"]
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "fa"]
+        },
+        "defaultRestSec": {
+          "type": "number"
+        },
+        "seedImported": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "displayName", "unit", "language", "defaultRestSec", "seedImported", "createdAt", "updatedAt"]
+    },
+    "BodyProfile": {
+      "title": "BodyProfile",
+      "description": "User body metrics and fitness goal used to calculate BMI, ideal weight range, daily calories, and suggested routines.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "heightCm": { "type": "number" },
+        "weightKg": { "type": "number" },
+        "age": { "type": "number" },
+        "sex": { "type": "string", "enum": ["male", "female"] },
+        "goal": { "type": "string", "enum": ["lose", "maintain", "gain"] },
+        "targetWeightKg": { "type": "number" },
+        "weeklyDays": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "heightCm", "weightKg", "age", "sex", "goal", "targetWeightKg", "weeklyDays", "createdAt", "updatedAt"]
+    },
+    "Routine": {
+      "title": "Routine",
+      "description": "A reusable workout day template containing a bounded list of exercises.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dayNumber": {
+          "type": "number"
+        },
+        "planName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "planNameFa": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "titleFa": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "focus": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "originalDateLabel": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "exerciseCount": {
+          "type": "number"
+        },
+        "exercises": {
+          "type": "array",
+          "description": "Bounded list (max 25) of routine exercise definitions."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "dayNumber", "planName", "planNameFa", "title", "titleFa", "focus", "originalDateLabel", "notes", "exerciseCount", "exercises", "createdAt", "updatedAt"]
+    },
+    "WorkoutSession": {
+      "title": "WorkoutSession",
+      "description": "A recorded gym workout session with sets, reps, weights, RIR, and session notes.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "routineId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "routineTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "routineTitleFa": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "dateStr": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "dateLabel": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "isFinished": {
+          "type": "boolean"
+        },
+        "durationSec": {
+          "type": "number"
+        },
+        "totalVolume": {
+          "type": "number"
+        },
+        "totalSets": {
+          "type": "number"
+        },
+        "completedSets": {
+          "type": "number"
+        },
+        "feeling": {
+          "type": "string",
+          "enum": ["easy", "moderate", "hard", "max"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "exercises": {
+          "type": "array",
+          "description": "Bounded list (max 25) of logged exercise entries with nested sets."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "routineId", "routineTitle", "routineTitleFa", "dateStr", "dateLabel", "isFinished", "durationSec", "totalVolume", "totalSets", "completedSets", "feeling", "notes", "exercises", "createdAt", "updatedAt"]
+    },
+    "ExerciseLog": {
+      "title": "ExerciseLog",
+      "description": "Per-exercise summary document emitted on session save for fast progression charting.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sessionId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "exerciseKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "exerciseName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "exerciseNameFa": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "muscleGroup": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "loadType": {
+          "type": "string",
+          "enum": ["total", "per_side", "bodyweight"]
+        },
+        "dateStr": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "dateLabel": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "bestWeight": {
+          "type": "number"
+        },
+        "bestReps": {
+          "type": "number"
+        },
+        "estimated1RM": {
+          "type": "number"
+        },
+        "totalVolume": {
+          "type": "number"
+        },
+        "setCount": {
+          "type": "number"
+        },
+        "avgRir": {
+          "type": "number"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "sessionId", "exerciseKey", "exerciseName", "exerciseNameFa", "muscleGroup", "loadType", "dateStr", "dateLabel", "bestWeight", "bestReps", "estimated1RM", "totalVolume", "setCount", "avgRir", "note", "createdAt"]
+    },
+    "TrainingNote": {
+      "title": "TrainingNote",
+      "description": "Standalone training note, cue, recovery observation, or verbatim imported phone note.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "body": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "category": {
+          "type": "string",
+          "enum": ["form", "weight_goal", "recovery", "raw_import", "general"]
+        },
+        "linkedExercise": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "pinned": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "title", "body", "category", "linkedExercise", "pinned", "createdAt", "updatedAt"]
+    },
+    "CustomExercise": {
+      "title": "CustomExercise",
+      "description": "Reusable trainer/user movement tagged with one or more muscle groups.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "key": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "nameFa": { "type": "string", "maxLength": 120 },
+        "muscleGroups": { "type": "array", "description": "Bounded list (1..9) of muscle groups engaged." },
+        "loadType": { "type": "string", "enum": ["total", "per_side", "bodyweight"] },
+        "groupType": { "type": "string", "enum": ["straight", "superset", "drop", "triset"] },
+        "targetSets": { "type": "number" },
+        "targetReps": { "type": "string", "maxLength": 30 },
+        "defaultWeight": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "key", "name", "nameFa", "muscleGroups", "loadType", "groupType", "targetSets", "targetReps", "defaultWeight", "notes", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/profile/{docId}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "User preferences (docId 'settings') and body profile metrics (docId 'body')."
+    },
+    "/users/{userId}/routines/{routineId}": {
+      "schema": { "$ref": "#/entities/Routine" },
+      "description": "Reusable workout day templates belonging strictly to the user."
+    },
+    "/users/{userId}/exerciseLibrary/{exerciseId}": {
+      "schema": { "$ref": "#/entities/CustomExercise" },
+      "description": "Reusable multi-muscle movements saved by the user or trainer."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/WorkoutSession" },
+      "description": "Logged gym workout sessions belonging strictly to the user."
+    },
+    "/users/{userId}/exerciseLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ExerciseLog" },
+      "description": "Per-exercise progression logs for fast querying and charts."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/TrainingNote" },
+      "description": "Standalone training notes and raw imported phone notes."
+    }
+  }
+}

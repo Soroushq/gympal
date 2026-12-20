@@ -1,0 +1,6 @@
+{
+  "name": "SetLedger",
+  "description": "An interactive gym workout logger for tracking sets, reps, weight progression, routines, and bilingual training notes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
